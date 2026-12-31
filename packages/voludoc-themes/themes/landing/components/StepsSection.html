@@ -1,0 +1,39 @@
+{{#if frontmatter.steps.items}}
+<section class="ld-section" id="how-it-works">
+  <div class="ld-container">
+    <div class="ld-section-head">
+      {{#if frontmatter.steps.title}}
+      <h2 class="ld-section-title">{{frontmatter.steps.title}}</h2>
+      {{/if}}
+      {{#if frontmatter.steps.subtitle}}
+      <p class="ld-section-sub">{{frontmatter.steps.subtitle}}</p>
+      {{/if}}
+    </div>
+    <div class="ld-card-grid">
+      {{#each frontmatter.steps.items}}
+      <article class="ld-step-card">
+        <div class="ld-step-num" aria-hidden="true">{{#if step}}{{step}}{{else}}{{@number}}{{/if}}</div>
+        <h3>{{title}}</h3>
+        <p>{{text}}</p>
+      </article>
+      {{/each}}
+    </div>
+
+    {{#if frontmatter.steps.callout}}
+    <div class="ld-callout-banner">
+      <div>
+        {{#if frontmatter.steps.callout.title}}
+        <h3>{{frontmatter.steps.callout.title}}</h3>
+        {{/if}}
+        {{#if frontmatter.steps.callout.text}}
+        <p>{{frontmatter.steps.callout.text}}</p>
+        {{/if}}
+      </div>
+      {{#if frontmatter.steps.callout.linkLabel}}
+      <a class="ld-callout-link" href="{{frontmatter.steps.callout.linkHref}}">{{frontmatter.steps.callout.linkLabel}} &rarr;</a>
+      {{/if}}
+    </div>
+    {{/if}}
+  </div>
+</section>
+{{/if}}

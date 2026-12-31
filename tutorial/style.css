@@ -1,0 +1,9 @@
+/* Custom Global CSS overrides for VoluDoc */
+:root {
+  --tutorial-highlight: #3b82f6;
+}
+
+.tutorial-callout-card:hover {
+  transform: translateY(-1px);
+  transition: transform 0.15s ease;
+}

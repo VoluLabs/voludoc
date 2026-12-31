@@ -1,0 +1,79 @@
+name: Publish VoluLabs Packages to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Semver version to publish (e.g. 1.0.0). Leave empty to use root package.json version.'
+        required: false
+        type: string
+      dry_run:
+        description: 'Run npm publish with --dry-run (no registry upload)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and run full test suite
+        run: |
+          npm run lint
+          npm test
+
+      - name: Sync version across @volulabs/voludoc, voludoc, and @volulabs/voludoc-studio
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG_VERSION="${GITHUB_REF#refs/tags/}"
+            node scripts/sync-versions.mjs "$TAG_VERSION"
+          elif [ -n "${{ inputs.version }}" ]; then
+            node scripts/sync-versions.mjs "${{ inputs.version }}"
+          else
+            node scripts/sync-versions.mjs
+          fi
+
+      - name: Build all packages
+        run: npm run build:packages
+
+      - name: Publish @volulabs/voludoc, voludoc, and @volulabs/voludoc-studio
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          EXTRA_FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA_FLAGS="--dry-run"
+          else
+            EXTRA_FLAGS="--provenance"
+          fi
+
+          # 1. Publish core engine first so the unscoped wrapper can resolve it immediately
+          npm publish --workspace=packages/voludoc-core --access public $EXTRA_FLAGS
+
+          # 2. Publish auto-synced unscoped `voludoc` wrapper
+          npm publish --workspace=packages/voludoc --access public $EXTRA_FLAGS
+
+          # 3. Publish optional `@volulabs/voludoc-studio` UI package
+          npm publish --workspace=packages/voludoc-studio --access public $EXTRA_FLAGS
+
+          # 4. Publish official & community `@volulabs/voludoc-themes` pack
+          npm publish --workspace=packages/voludoc-themes --access public $EXTRA_FLAGS

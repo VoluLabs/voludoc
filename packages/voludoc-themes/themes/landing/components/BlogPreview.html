@@ -1,0 +1,27 @@
+{{#if frontmatter.showLatestPosts}}
+  {{#if posts}}
+  <section class="ld-section ld-section--muted" id="blog">
+    <div class="ld-container">
+      <div class="ld-section-head">
+        <h2 class="ld-section-title">{{#if frontmatter.latestPostsTitle}}{{frontmatter.latestPostsTitle}}{{else}}Latest articles{{/if}}</h2>
+        {{#if frontmatter.latestPostsSubtitle}}
+        <p class="ld-section-sub">{{frontmatter.latestPostsSubtitle}}</p>
+        {{/if}}
+      </div>
+      <div class="ld-post-grid">
+        {{#each posts}}
+        <a class="ld-post-card" href="{{href}}">
+          <div class="ld-meta-line">
+            {{#if date}}<span>{{date}}</span>{{/if}}
+            {{#if author}}<span aria-hidden="true">&middot;</span><span>{{author}}</span>{{/if}}
+            {{#if readingTime}}<span aria-hidden="true">&middot;</span><span>{{readingTime}}</span>{{/if}}
+          </div>
+          <h3>{{title}}</h3>
+          {{#if description}}<p>{{description}}</p>{{/if}}
+        </a>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+  {{/if}}
+{{/if}}

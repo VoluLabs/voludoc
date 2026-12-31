@@ -1,0 +1,90 @@
+{{#if frontmatter.form}}
+<section class="ld-contact-card" aria-label="{{#if frontmatter.form.title}}{{frontmatter.form.title}}{{else}}Contact form{{/if}}">
+  {{#if frontmatter.form.title}}<h2>{{frontmatter.form.title}}</h2>{{/if}}
+  {{#if frontmatter.form.subtitle}}<p class="ld-contact-card-lead">{{frontmatter.form.subtitle}}</p>{{/if}}
+  <form
+    action="{{frontmatter.form.action}}"
+    method="{{#if frontmatter.form.method}}{{frontmatter.form.method}}{{else}}POST{{/if}}"
+    data-volu-form="{{#if frontmatter.form.mode}}{{frontmatter.form.mode}}{{else}}{{#if frontmatter.form.provider == "mailto"}}mailto{{else}}{{#if frontmatter.form.action}}ajax{{else}}mailto{{/if}}{{/if}}{{/if}}"
+    data-provider="{{#if frontmatter.form.provider}}{{frontmatter.form.provider}}{{else}}generic{{/if}}"
+    {{#if frontmatter.form.email}}data-mailto="{{frontmatter.form.email}}"{{/if}}
+    data-default-subject="{{#if frontmatter.form.defaultSubject}}{{frontmatter.form.defaultSubject}}{{else}}Message from {{siteTitle}}{{/if}}"
+    data-success-message="{{#if frontmatter.form.successMessage}}{{frontmatter.form.successMessage}}{{else}}Message sent — we will get back to you shortly.{{/if}}"
+    data-error-message="{{#if frontmatter.form.errorMessage}}{{frontmatter.form.errorMessage}}{{else}}Unable to send right now. Please check your details and try again.{{/if}}"
+    {{#if frontmatter.form.provider == "netlify"}}name="{{#if frontmatter.form.formName}}{{frontmatter.form.formName}}{{else}}contact{{/if}}" data-netlify="true" netlify-honeypot="bot-field"{{/if}}
+    novalidate
+  >
+    {{#if frontmatter.form.provider == "netlify"}}
+    <input type="hidden" name="form-name" value="{{#if frontmatter.form.formName}}{{frontmatter.form.formName}}{{else}}contact{{/if}}" />
+    <input type="text" name="bot-field" class="ld-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    {{else}}
+    <input type="text" name="_gotcha" class="ld-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    {{/if}}
+    {{#if frontmatter.form.accessKey}}
+    <input type="hidden" name="access_key" value="{{frontmatter.form.accessKey}}" />
+    {{/if}}
+
+    <div class="ld-form-grid">
+      <div class="ld-field">
+        <label class="ld-label" for="ld-contact-name">{{#if frontmatter.form.nameLabel}}{{frontmatter.form.nameLabel}}{{else}}Your name{{/if}}</label>
+        <input
+          id="ld-contact-name"
+          type="text"
+          name="name"
+          class="ld-input"
+          placeholder="{{#if frontmatter.form.namePlaceholder}}{{frontmatter.form.namePlaceholder}}{{else}}Alex Rivera{{/if}}"
+          autocomplete="name"
+          required
+        />
+      </div>
+      <div class="ld-field">
+        <label class="ld-label" for="ld-contact-email">{{#if frontmatter.form.emailLabel}}{{frontmatter.form.emailLabel}}{{else}}Email address{{/if}}</label>
+        <input
+          id="ld-contact-email"
+          type="email"
+          name="email"
+          class="ld-input"
+          placeholder="{{#if frontmatter.form.emailPlaceholder}}{{frontmatter.form.emailPlaceholder}}{{else}}alex@company.com{{/if}}"
+          autocomplete="email"
+          required
+        />
+      </div>
+    </div>
+
+    {{#if frontmatter.form.showSubject}}
+    <div class="ld-field">
+      <label class="ld-label" for="ld-contact-subject">{{#if frontmatter.form.subjectLabel}}{{frontmatter.form.subjectLabel}}{{else}}Topic{{/if}}</label>
+      <input
+        id="ld-contact-subject"
+        type="text"
+        name="subject"
+        class="ld-input"
+        placeholder="{{#if frontmatter.form.subjectPlaceholder}}{{frontmatter.form.subjectPlaceholder}}{{else}}Custom theme, migration, or support{{/if}}"
+      />
+    </div>
+    {{/if}}
+
+    <div class="ld-field">
+      <label class="ld-label" for="ld-contact-message">{{#if frontmatter.form.messageLabel}}{{frontmatter.form.messageLabel}}{{else}}Message{{/if}}</label>
+      <textarea
+        id="ld-contact-message"
+        name="message"
+        class="ld-textarea"
+        placeholder="{{#if frontmatter.form.messagePlaceholder}}{{frontmatter.form.messagePlaceholder}}{{else}}Tell us about your project or question...{{/if}}"
+        required
+      ></textarea>
+    </div>
+
+    <div class="ld-form-actions">
+      <button type="submit" class="ld-btn ld-btn--primary">
+        {{#if frontmatter.form.buttonLabel}}{{frontmatter.form.buttonLabel}}{{else}}Send message{{/if}}
+      </button>
+      {{#if frontmatter.form.note}}
+      <p class="ld-form-note">{{frontmatter.form.note}}</p>
+      {{/if}}
+    </div>
+
+    <div class="ld-form-status" data-form-status role="status" aria-live="polite"></div>
+  </form>
+</section>
+{{/if}}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="mag-body">
+  <Header />
+  <main class="mag-container">
+    <article class="mag-article">
+      <header class="mag-article-header">
+        <h1>{{title}}</h1>
+        {{#if description}}<p style="color: var(--volu-text-muted); margin: 0;">{{description}}</p>{{/if}}
+      </header>
+      <div class="prose">{{{content}}}</div>
+      {{{pagination}}}
+    </article>
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "VoluDoc",
+  "description": "A content-first publishing tool that turns Markdown into beautiful websites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

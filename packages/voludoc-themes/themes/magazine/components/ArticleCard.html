@@ -1,0 +1,10 @@
+<a class="mag-card" href="{{href}}">
+  <div class="mag-card-meta">
+    {{#if date}}<span>{{date}}</span>{{/if}}
+    {{#if author}}<span> &middot; {{author}}</span>{{/if}}
+    {{#if readingTime}}<span> &middot; {{readingTime}}</span>{{/if}}
+  </div>
+  <h3>{{title}}</h3>
+  {{#if description}}<p>{{description}}</p>{{/if}}
+  <slot />
+</a>

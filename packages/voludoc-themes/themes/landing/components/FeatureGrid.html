@@ -1,0 +1,23 @@
+{{#if frontmatter.features.items}}
+<section class="ld-section ld-section--muted" id="features">
+  <div class="ld-container">
+    <div class="ld-section-head">
+      {{#if frontmatter.features.title}}
+      <h2 class="ld-section-title">{{frontmatter.features.title}}</h2>
+      {{/if}}
+      {{#if frontmatter.features.subtitle}}
+      <p class="ld-section-sub">{{frontmatter.features.subtitle}}</p>
+      {{/if}}
+    </div>
+    <div class="ld-card-grid">
+      {{#each frontmatter.features.items}}
+      <article class="ld-feature-card">
+        <span class="ld-feature-kicker">{{#if label}}{{label}}{{else}}0{{@number}}{{/if}}</span>
+        <h3>{{title}}</h3>
+        <p>{{text}}</p>
+      </article>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}

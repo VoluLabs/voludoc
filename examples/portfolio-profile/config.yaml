@@ -1,0 +1,20 @@
+title: Alex Morgan • Portfolio
+description: Software Engineer, Distributed Systems & Open Source Contributor
+theme: portfolio
+siteUrl: https://alexmorgan.dev
+
+themeConfig:
+  tokens:
+    accent: "#6366f1"
+    accentHover: "#4f46e5"
+    radius: "14px"
+
+navigation:
+  - source: index.md
+    title: Home
+  - source: collections/projects.md
+    title: Projects & Showcase
+  - source: collections/articles.md
+    title: Writing & Deep Dives
+  - source: about.md
+    title: About Alex

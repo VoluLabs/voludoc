@@ -1,0 +1,41 @@
+{{#if frontmatter.about}}
+<section class="ld-section" id="about">
+  <div class="ld-container">
+    <div class="ld-about-grid">
+      <div class="ld-about-media">
+        {{#if frontmatter.about.photo}}
+        <img
+          class="ld-about-photo"
+          src="{{frontmatter.about.photo}}"
+          alt="{{#if frontmatter.about.photoAlt}}{{frontmatter.about.photoAlt}}{{else}}{{frontmatter.about.title}}{{/if}}"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+        />
+        <div class="ld-about-monogram" style="display:none;" aria-hidden="true">{{#if frontmatter.about.initials}}{{frontmatter.about.initials}}{{else}}{{siteTitle}}{{/if}}</div>
+        {{else}}
+        <div class="ld-about-monogram" aria-hidden="true">{{#if frontmatter.about.initials}}{{frontmatter.about.initials}}{{else}}{{siteTitle}}{{/if}}</div>
+        {{/if}}
+      </div>
+      <div class="ld-about-body">
+        {{#if frontmatter.about.role}}
+        <p class="ld-about-role">{{frontmatter.about.role}}</p>
+        {{/if}}
+        {{#if frontmatter.about.title}}
+        <h2>{{frontmatter.about.title}}</h2>
+        {{/if}}
+        {{#if frontmatter.about.paragraphs}}
+          {{#each frontmatter.about.paragraphs}}
+          <p>{{this}}</p>
+          {{/each}}
+        {{else}}
+          {{#if frontmatter.about.text}}<p>{{frontmatter.about.text}}</p>{{/if}}
+        {{/if}}
+        {{#if frontmatter.about.signature}}
+        <p class="ld-about-signature">{{frontmatter.about.signature}}</p>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>
+{{/if}}

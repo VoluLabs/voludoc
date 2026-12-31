@@ -1,0 +1,75 @@
+title: "VoluDoc Documentation & Tutorial"
+description: "Complete guide to writing, customizing, and publishing fast static websites from pure Markdown using VoluDoc."
+theme: "docs"
+siteUrl: "https://volulabs.github.io/voludoc"
+baseUrl: ""
+defaultLocale: "en"
+
+# Standardized --volu-* design tokens work across every built-in and @volulabs/voludoc-themes theme
+themeConfig:
+  tokens:
+    accent: "#0284c7"
+    radius: "8px"
+    dark:
+      accent: "#38bdf8"
+
+locales:
+  en:
+    label: "English"
+    lang: "en-US"
+  vi:
+    label: "Tiếng Việt"
+    lang: "vi-VN"
+    title: "Tài Liệu & Hướng Dẫn VoluDoc"
+    description: "Hướng dẫn đầy đủ cách viết, tùy biến và xuất bản website tĩnh tốc độ cao từ Markdown thuần với VoluDoc."
+    navigation:
+      - source: vi/index.md
+        title: "1. Giới thiệu"
+      - source: vi/01-installation.md
+        title: "2. Cài đặt & CLI"
+      - source: vi/02-folder-structure.md
+        title: "3. Cấu trúc thư mục & Điều hướng"
+      - source: vi/03-markdown-and-frontmatter.md
+        title: "4. Markdown & Frontmatter"
+      - source: vi/04-diagrams-and-callouts.md
+        title: "5. Sơ đồ, Tab mã nguồn & Toán học"
+      - source: vi/05-linking-and-assets.md
+        title: "6. Liên kết, Tài nguyên & Media"
+      - source: vi/06-themes-and-styling.md
+        title: "7. Giao diện, Token & Component"
+      - source: vi/07-live-preview-and-audit.md
+        title: "8. Xem trước & Kiểm tra liên kết"
+      - source: vi/08-github-pages-deployment.md
+        title: "9. SEO, Clean URLs & GitHub Pages"
+      - source: vi/09-custom-domains-and-cicd.md
+        title: "10. Tên miền riêng & Triển khai"
+      - source: vi/10-multilingual-and-i18n.md
+        title: "11. Đa ngôn ngữ & i18n"
+      - source: vi/11-ecosystem-and-api.md
+        title: "12. Gói cài đặt, Studio & API"
+
+navigation:
+  - source: index.md
+    title: "1. Introduction"
+  - source: 01-installation.md
+    title: "2. Installation & CLI"
+  - source: 02-folder-structure.md
+    title: "3. Folder Structure & Navigation"
+  - source: 03-markdown-and-frontmatter.md
+    title: "4. Markdown & Frontmatter"
+  - source: 04-diagrams-and-callouts.md
+    title: "5. Diagrams, Code Tabs & Math"
+  - source: 05-linking-and-assets.md
+    title: "6. Links, Assets & Media"
+  - source: 06-themes-and-styling.md
+    title: "7. Themes, Tokens & Components"
+  - source: 07-live-preview-and-audit.md
+    title: "8. Live Preview & Link Auditing"
+  - source: 08-github-pages-deployment.md
+    title: "9. Production SEO, Clean URLs & GitHub Pages"
+  - source: 09-custom-domains-and-cicd.md
+    title: "10. Custom Domains & Hosting"
+  - source: 10-multilingual-and-i18n.md
+    title: "11. Multilingual & i18n"
+  - source: 11-ecosystem-and-api.md
+    title: "12. Packages, Studio & API"

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="ld-body">
+  <Header />
+  <main class="ld-page-shell">
+    <article class="ld-container--narrow">
+      <a class="ld-back-link" href="{{homeHref}}">&larr; {{siteTitle}}</a>
+      <header class="ld-page-header">
+        <h1>{{title}}</h1>
+        {{#if description}}<p class="ld-page-lead">{{description}}</p>{{/if}}
+        <div class="ld-meta-line">
+          {{#if date}}<span>{{date}}</span>{{/if}}
+          {{#if author}}<span aria-hidden="true">&middot;</span><span>{{author}}</span>{{/if}}
+          {{#if readingTime}}<span aria-hidden="true">&middot;</span><span>{{readingTime}}</span>{{/if}}
+        </div>
+        {{#if tags}}
+        <div class="ld-tags-inline">
+          {{#each tags}}<span>#{{this}}</span>{{/each}}
+        </div>
+        {{/if}}
+      </header>
+      <div class="prose">{{{content}}}</div>
+      {{{pagination}}}
+    </article>
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

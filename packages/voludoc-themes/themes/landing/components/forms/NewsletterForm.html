@@ -1,0 +1,41 @@
+<form
+  class="ld-newsletter-form{{#if align == "left"}} ld-newsletter-form--left{{/if}}"
+  action="{{action}}"
+  method="{{#if method}}{{method}}{{else}}POST{{/if}}"
+  data-volu-form="{{#if mode}}{{mode}}{{else}}{{#if provider == "mailto"}}mailto{{else}}{{#if action}}ajax{{else}}mailto{{/if}}{{/if}}{{/if}}"
+  data-provider="{{#if provider}}{{provider}}{{else}}generic{{/if}}"
+  {{#if email}}data-mailto="{{email}}"{{/if}}
+  data-default-subject="{{#if subject}}{{subject}}{{else}}Newsletter subscription{{/if}}"
+  data-success-message="{{#if successMessage}}{{successMessage}}{{else}}Thanks for subscribing! Please check your inbox to confirm.{{/if}}"
+  data-error-message="{{#if errorMessage}}{{errorMessage}}{{else}}Could not subscribe right now. Please try again in a moment.{{/if}}"
+  {{#if provider == "netlify"}}name="{{#if formName}}{{formName}}{{else}}newsletter{{/if}}" data-netlify="true" netlify-honeypot="bot-field"{{/if}}
+  novalidate
+>
+  {{#if provider == "netlify"}}
+  <input type="hidden" name="form-name" value="{{#if formName}}{{formName}}{{else}}newsletter{{/if}}" />
+  <input type="text" name="bot-field" class="ld-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  {{else}}
+  <input type="text" name="_gotcha" class="ld-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  {{/if}}
+  {{#if accessKey}}
+  <input type="hidden" name="access_key" value="{{accessKey}}" />
+  {{/if}}
+  <div class="ld-newsletter-row">
+    <input
+      type="email"
+      name="{{#if emailName}}{{emailName}}{{else}}email{{/if}}"
+      class="ld-input"
+      placeholder="{{#if emailPlaceholder}}{{emailPlaceholder}}{{else}}you@example.com{{/if}}"
+      aria-label="{{#if emailLabel}}{{emailLabel}}{{else}}Email address{{/if}}"
+      autocomplete="email"
+      required
+    />
+    <button type="submit" class="ld-btn ld-btn--primary">
+      {{#if buttonLabel}}{{buttonLabel}}{{else}}Subscribe{{/if}}
+    </button>
+  </div>
+  {{#if note}}
+  <p class="ld-cta-band-note">{{note}}</p>
+  {{/if}}
+  <div class="ld-form-status" data-form-status role="status" aria-live="polite"></div>
+</form>

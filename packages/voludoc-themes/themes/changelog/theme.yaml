@@ -1,0 +1,27 @@
+id: changelog
+name: Product Changelog
+description: Clean chronological release timeline theme for product changelogs and engineering updates.
+author: VoluLabs
+version: 1.0.0
+category: minimal
+
+tokens:
+  bg: "#ffffff"
+  surface: "#f8fafc"
+  text: "#0f172a"
+  textSecondary: "#334155"
+  textMuted: "#64748b"
+  border: "#e2e8f0"
+  accent: "#0f766e"
+  accentSoft: "#ccfbf1"
+  radius: "12px"
+  contentWidth: "860px"
+  dark:
+    bg: "#0b0f17"
+    surface: "#111827"
+    text: "#f1f5f9"
+    textSecondary: "#cbd5e1"
+    textMuted: "#94a3b8"
+    border: "#1e293b"
+    accent: "#2dd4bf"
+    accentSoft: "#134e4a"

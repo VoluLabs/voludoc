@@ -1,0 +1,11 @@
+title: Publication Network
+theme: docs
+navigation:
+  - source: index.md
+    title: All Articles (Interactive Filter)
+  - title: Curated Collections
+    children:
+      - source: collections/latest-engineering.md
+      - source: collections/typescript-guides.md
+  - source: posts
+    title: Individual Posts

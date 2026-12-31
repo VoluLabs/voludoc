@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="ld-body">
+  <Header />
+  <main class="ld-page-shell">
+    <div class="ld-container">
+      <header class="ld-page-header" style="max-width: 720px;">
+        <h1>{{title}}</h1>
+        {{#if description}}<p class="ld-page-lead">{{description}}</p>{{/if}}
+      </header>
+      {{#if content}}
+      <div class="prose" style="max-width: 720px; margin-bottom: 2.5rem;">{{{content}}}</div>
+      {{/if}}
+      {{#if posts}}
+      <section class="ld-post-grid" aria-label="Blog Articles">
+        {{#each posts}}
+        <a class="ld-post-card" href="{{href}}">
+          <div class="ld-meta-line">
+            {{#if date}}<span>{{date}}</span>{{/if}}
+            {{#if author}}<span aria-hidden="true">&middot;</span><span>{{author}}</span>{{/if}}
+            {{#if readingTime}}<span aria-hidden="true">&middot;</span><span>{{readingTime}}</span>{{/if}}
+          </div>
+          <h3>{{title}}</h3>
+          {{#if description}}<p>{{description}}</p>{{/if}}
+        </a>
+        {{/each}}
+      </section>
+      {{/if}}
+    </div>
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

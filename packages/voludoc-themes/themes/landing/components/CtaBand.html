@@ -1,0 +1,38 @@
+{{#if frontmatter.ctaBand}}
+<section class="ld-section ld-section--muted" id="newsletter">
+  <div class="ld-container">
+    <div class="ld-cta-band">
+      {{#if frontmatter.ctaBand.title}}
+      <h2>{{frontmatter.ctaBand.title}}</h2>
+      {{/if}}
+      {{#if frontmatter.ctaBand.text}}
+      <p>{{frontmatter.ctaBand.text}}</p>
+      {{/if}}
+      {{#if frontmatter.ctaBand.form}}
+      <NewsletterForm
+        action="{{frontmatter.ctaBand.form.action}}"
+        method="{{frontmatter.ctaBand.form.method}}"
+        mode="{{frontmatter.ctaBand.form.mode}}"
+        provider="{{frontmatter.ctaBand.form.provider}}"
+        accessKey="{{frontmatter.ctaBand.form.accessKey}}"
+        formName="{{frontmatter.ctaBand.form.formName}}"
+        email="{{frontmatter.ctaBand.form.email}}"
+        emailName="{{frontmatter.ctaBand.form.emailName}}"
+        emailPlaceholder="{{frontmatter.ctaBand.form.emailPlaceholder}}"
+        buttonLabel="{{frontmatter.ctaBand.form.buttonLabel}}"
+        successMessage="{{frontmatter.ctaBand.form.successMessage}}"
+        errorMessage="{{frontmatter.ctaBand.form.errorMessage}}"
+        note="{{frontmatter.ctaBand.note}}"
+      />
+      {{else}}
+        {{#if frontmatter.ctaBand.buttonLabel}}
+        <a class="ld-btn ld-btn--dark" href="{{frontmatter.ctaBand.buttonHref}}">{{frontmatter.ctaBand.buttonLabel}}</a>
+        {{/if}}
+        {{#if frontmatter.ctaBand.note}}
+        <p class="ld-cta-band-note">{{frontmatter.ctaBand.note}}</p>
+        {{/if}}
+      {{/if}}
+    </div>
+  </div>
+</section>
+{{/if}}

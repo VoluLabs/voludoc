@@ -1,0 +1,16 @@
+<footer class="ld-footer">
+  <div class="ld-footer-inner">
+    <div>
+      &copy; {{year}} {{siteTitle}}{{#if themeConfig.footerNote}} &middot; {{themeConfig.footerNote}}{{/if}}
+    </div>
+    <div class="ld-footer-links">
+      {{#if themeConfig.footerLinks}}
+        {{#each themeConfig.footerLinks}}
+        <a href="{{href}}">{{label}}</a>
+        {{/each}}
+      {{else}}
+      <slot>Built with VoluDoc</slot>
+      {{/if}}
+    </div>
+  </div>
+</footer>

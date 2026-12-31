@@ -1,0 +1,195 @@
+/* Header: Clean 3-Zone Top Bar */
+.ld-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--volu-bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--volu-border);
+}
+.ld-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.ld-brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--volu-text);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ld-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+}
+.ld-nav a {
+  color: var(--volu-text-secondary);
+  text-decoration: none;
+  font-size: 0.93rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ld-nav a:hover {
+  color: var(--volu-text);
+}
+.ld-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+.ld-lang-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.ld-lang-inline a {
+  color: var(--volu-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+.ld-lang-inline a:hover {
+  color: var(--volu-text);
+}
+.ld-lang-inline a[aria-current="page"] {
+  color: var(--volu-accent);
+  font-weight: 700;
+}
+.ld-lang-sep {
+  color: var(--volu-border);
+  user-select: none;
+}
+.ld-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.05rem;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--volu-border);
+  background: var(--volu-surface);
+  color: var(--volu-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.ld-header-cta:hover {
+  border-color: var(--volu-accent);
+  color: var(--volu-accent);
+}
+.ld-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--volu-border);
+  background: transparent;
+  color: var(--volu-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.ld-icon-btn:hover {
+  border-color: var(--volu-text-muted);
+  color: var(--volu-text);
+  background: var(--volu-surface-subtle);
+}
+
+/* Mobile compact navigation drawer (zero JS required) */
+.ld-mobile-menu {
+  display: none;
+  position: relative;
+}
+.ld-mobile-menu summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--volu-border);
+  color: var(--volu-text);
+  cursor: pointer;
+}
+.ld-mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+.ld-mobile-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 220px;
+  background: var(--volu-surface);
+  border: 1px solid var(--volu-border);
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow: var(--ld-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ld-mobile-panel a {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  color: var(--volu-text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.ld-mobile-panel a:hover {
+  background: var(--volu-surface-subtle);
+}
+
+/* Quiet Minimal Footer */
+.ld-footer {
+  border-top: 1px solid var(--volu-border);
+  background: var(--volu-bg);
+  padding: 2.25rem 0;
+  color: var(--volu-text-muted);
+  font-size: 0.88rem;
+}
+.ld-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.ld-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.ld-footer-links a {
+  color: var(--volu-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.ld-footer-links a:hover {
+  color: var(--volu-text);
+}

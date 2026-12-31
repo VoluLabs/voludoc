@@ -1,0 +1,61 @@
+<section class="ld-hero">
+  <div class="ld-container">
+    {{#if frontmatter.hero}}
+    <div class="ld-hero-grid{{#if !frontmatter.hero.card}} ld-hero-grid--single{{/if}}">
+      <div class="ld-hero-copy">
+        {{#if frontmatter.hero.eyebrow}}
+        <p class="ld-eyebrow">{{frontmatter.hero.eyebrow}}</p>
+        {{/if}}
+        <h1 class="ld-hero-title">{{#if frontmatter.hero.headline}}{{frontmatter.hero.headline}}{{else}}{{title}}{{/if}}</h1>
+        {{#if frontmatter.hero.highlight}}
+        <p class="ld-hero-highlight">{{frontmatter.hero.highlight}}</p>
+        {{/if}}
+        {{#if frontmatter.hero.lead}}
+        <p class="ld-hero-lead">{{frontmatter.hero.lead}}</p>
+        {{else}}
+        {{#if description}}<p class="ld-hero-lead">{{description}}</p>{{/if}}
+        {{/if}}
+        {{#if !frontmatter.hero.card}}
+          {{#if frontmatter.hero.primaryLabel}}
+          <div class="ld-hero-inline-actions">
+            <a class="ld-btn ld-btn--primary" href="{{frontmatter.hero.primaryHref}}">{{frontmatter.hero.primaryLabel}}</a>
+            {{#if frontmatter.hero.secondaryLabel}}
+            <a class="ld-btn ld-btn--secondary" href="{{frontmatter.hero.secondaryHref}}">{{frontmatter.hero.secondaryLabel}}</a>
+            {{/if}}
+          </div>
+          {{/if}}
+        {{/if}}
+      </div>
+
+      {{#if frontmatter.hero.card}}
+      <aside class="ld-cta-card" aria-label="{{frontmatter.hero.card.title}}">
+        {{#if frontmatter.hero.card.title}}
+        <h2>{{frontmatter.hero.card.title}}</h2>
+        {{/if}}
+        {{#if frontmatter.hero.card.text}}
+        <p class="ld-cta-card-text">{{frontmatter.hero.card.text}}</p>
+        {{/if}}
+        <div class="ld-cta-card-actions">
+          {{#if frontmatter.hero.card.primaryLabel}}
+          <a class="ld-btn ld-btn--primary" href="{{frontmatter.hero.card.primaryHref}}">{{frontmatter.hero.card.primaryLabel}}</a>
+          {{/if}}
+          {{#if frontmatter.hero.card.secondaryLabel}}
+          <a class="ld-btn ld-btn--secondary" href="{{frontmatter.hero.card.secondaryHref}}">{{frontmatter.hero.card.secondaryLabel}}</a>
+          {{/if}}
+        </div>
+        {{#if frontmatter.hero.card.note}}
+        <p class="ld-cta-card-note">{{frontmatter.hero.card.note}}</p>
+        {{/if}}
+      </aside>
+      {{/if}}
+    </div>
+    {{else}}
+    <div class="ld-hero-grid ld-hero-grid--single">
+      <div class="ld-hero-copy">
+        <h1 class="ld-hero-title">{{title}}</h1>
+        {{#if description}}<p class="ld-hero-lead">{{description}}</p>{{/if}}
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</section>

@@ -1,0 +1,9 @@
+<article class="cl-entry">
+  <div class="cl-entry-top">
+    {{#if version}}<span class="cl-version">{{version}}</span>{{/if}}
+    {{#if date}}<time class="cl-date">{{date}}</time>{{/if}}
+  </div>
+  <h2><a href="{{href}}">{{title}}</a></h2>
+  {{#if description}}<p>{{description}}</p>{{/if}}
+  <slot />
+</article>

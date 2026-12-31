@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{head}}
+  <style>
+    {{styles}}
+    .custom-landing-hero {
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .custom-landing-hero h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      color: var(--text-primary, #0f172a);
+    }
+    .custom-landing-tagline {
+      font-size: 1.2rem;
+      color: var(--text-secondary, #64748b);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="layout-landing">
+  {{mobileHeader}}
+  <header style="border-bottom: 1px solid var(--border-color, #e2e8f0); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg-primary, #ffffff); z-index: 40;">
+    <div style="font-weight: 800; font-size: 1.15rem; color: var(--text-primary, #0f172a);">{{siteTitle}}</div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="01-installation.html" style="text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--accent, #3b82f6);">Getting Started</a>
+      <button type="button" data-voludoc-search-trigger style="padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid var(--border-color, #e2e8f0); background: transparent; cursor: pointer; font-size: 0.85rem; color: var(--text-secondary, #64748b);">🔍 Search (Cmd+K)</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="custom-landing-hero">
+      <span style="display: inline-block; background: rgba(59, 130, 246, 0.1); color: var(--accent, #3b82f6); font-weight: 700; font-size: 0.75rem; padding: 4px 12px; border-radius: 9999px; margin-bottom: 1rem;">{{frontmatter.badge}}</span>
+      <h1>{{title}}</h1>
+      <p class="custom-landing-tagline">{{description}}</p>
+    </div>
+
+    <div style="max-width: 860px; margin: 0 auto; padding: 0 1.5rem 4rem;">
+      <article class="prose">
+        {{content}}
+      </article>
+      {{pagination}}
+    </div>
+  </main>
+
+  <footer style="border-top: 1px solid var(--border-color, #e2e8f0); text-align: center; padding: 2rem; font-size: 0.85rem; color: var(--text-muted, #94a3b8);">
+    {{siteTitle}} • Published with VoluDoc {{year}}
+  </footer>
+
+  {{searchModal}}
+  <script>{{scripts}}</script>
+</body>
+</html>

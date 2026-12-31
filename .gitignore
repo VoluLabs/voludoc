@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+packages/voludoc-core/dist/
+packages/voludoc-core/bin/
+packages/voludoc-studio/dist/
+packages/voludoc-themes/dist/
+packages/*/LICENSE
+

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="mag-body">
+  <Header />
+  <main class="mag-container">
+    <article class="mag-article">
+      <header class="mag-article-header">
+        {{#if categories}}<div class="mag-kicker">{{categories}}</div>{{/if}}
+        <h1>{{title}}</h1>
+        {{#if description}}<p style="color: var(--volu-text-muted); font-size: 1.1rem; margin: 0 0 1rem;">{{description}}</p>{{/if}}
+        <div class="mag-meta-row">
+          {{#if date}}<span>{{date}}</span>{{/if}}
+          {{#if author}}<span>By {{author}}</span>{{/if}}
+          {{#if readingTime}}<span>{{readingTime}}</span>{{/if}}
+        </div>
+        <TagList />
+      </header>
+      <div class="prose">{{{content}}}</div>
+      {{{pagination}}}
+    </article>
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

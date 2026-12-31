@@ -1,0 +1,48 @@
+<header class="ld-header">
+  <div class="ld-header-inner">
+    <a class="ld-brand" href="{{homeHref}}">{{siteTitle}}</a>
+
+    <nav class="ld-nav" aria-label="Primary Navigation">
+      {{#each navItems}}
+      <a href="{{href}}">{{title}}</a>
+      {{/each}}
+    </nav>
+
+    <div class="ld-header-actions">
+      {{#if isMultilingual}}
+      <nav class="ld-lang-inline" aria-label="Language Switcher">
+        {{#each translations}}
+        {{#if !@first}}<span class="ld-lang-sep" aria-hidden="true">|</span>{{/if}}
+        <a href="{{href}}"{{#if isCurrent}} aria-current="page"{{/if}} title="{{label}}">{{upperCode}}</a>
+        {{/each}}
+      </nav>
+      {{/if}}
+
+      {{#if themeConfig.cta.label}}
+      <a class="ld-header-cta" href="{{themeConfig.cta.href}}">{{themeConfig.cta.label}}</a>
+      {{/if}}
+
+      <button type="button" class="ld-icon-btn" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+      </button>
+
+      <details class="ld-mobile-menu">
+        <summary aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </summary>
+        <div class="ld-mobile-panel">
+          {{#each navItems}}
+          <a href="{{href}}">{{title}}</a>
+          {{/each}}
+          {{#if themeConfig.cta.label}}
+          <a href="{{themeConfig.cta.href}}" style="font-weight: 700; color: var(--volu-accent);">{{themeConfig.cta.label}}</a>
+          {{/if}}
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

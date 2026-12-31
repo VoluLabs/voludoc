@@ -1,0 +1,88 @@
+/* Split Two-Column Hero */
+.ld-hero {
+  padding: 4.75rem 0 4.5rem;
+  background: var(--ld-hero-wash), var(--volu-bg);
+}
+.ld-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr);
+  gap: 3.25rem;
+  align-items: center;
+}
+.ld-hero-grid--single {
+  grid-template-columns: minmax(0, 760px);
+}
+.ld-eyebrow {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--volu-accent);
+  letter-spacing: 0.01em;
+}
+.ld-hero-title {
+  margin: 0 0 1.15rem;
+  font-size: clamp(2.3rem, 4.3vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--volu-text);
+}
+.ld-hero-highlight {
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.1rem, 1.75vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--volu-accent);
+  max-width: 52ch;
+}
+.ld-hero-lead {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: var(--volu-text-secondary);
+  max-width: 56ch;
+}
+.ld-hero-inline-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Hero Elevated CTA Card */
+.ld-cta-card {
+  background: var(--volu-surface);
+  border: 1px solid var(--volu-border);
+  border-top: 2px solid var(--volu-accent);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: var(--ld-card-shadow);
+}
+.ld-cta-card h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--volu-text);
+}
+.ld-cta-card-text {
+  margin: 0 0 1.5rem;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--volu-text-secondary);
+}
+.ld-cta-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ld-cta-card-actions .ld-btn {
+  width: 100%;
+}
+.ld-cta-card-note {
+  margin: 1rem 0 0;
+  font-size: 0.84rem;
+  color: var(--volu-text-muted);
+  text-align: center;
+}

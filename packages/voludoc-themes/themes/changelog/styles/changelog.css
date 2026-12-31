@@ -1,0 +1,125 @@
+body.cl-body {
+  margin: 0;
+  background: var(--volu-bg);
+  color: var(--volu-text);
+  font-family: var(--volu-font-sans);
+  line-height: 1.65;
+}
+.cl-header {
+  border-bottom: 1px solid var(--volu-border);
+  padding: 1.1rem 1.5rem;
+}
+.cl-header-inner {
+  max-width: var(--volu-content-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cl-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--volu-text);
+  text-decoration: none;
+}
+.cl-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cl-btn {
+  border: 1px solid var(--volu-border);
+  background: var(--volu-surface);
+  color: var(--volu-text);
+  border-radius: calc(var(--volu-radius) * 0.5);
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.cl-main {
+  max-width: var(--volu-content-width);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+.cl-hero {
+  margin-bottom: 3rem;
+}
+.cl-hero h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+  letter-spacing: -0.03em;
+  margin: 0 0 0.65rem;
+}
+.cl-hero p {
+  margin: 0;
+  color: var(--volu-text-muted);
+  font-size: 1.05rem;
+}
+.cl-timeline {
+  position: relative;
+  border-left: 2px solid var(--volu-border);
+  margin-left: 0.5rem;
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+.cl-entry {
+  position: relative;
+  padding: 1.5rem;
+  background: var(--volu-surface);
+  border: 1px solid var(--volu-border);
+  border-radius: var(--volu-radius);
+}
+.cl-entry::before {
+  content: '';
+  position: absolute;
+  left: -2.45rem;
+  top: 1.75rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--volu-accent);
+  border: 3px solid var(--volu-bg);
+}
+.cl-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+.cl-version {
+  font-family: var(--volu-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--volu-accent);
+  border: 1px solid color-mix(in srgb, var(--volu-accent) 45%, transparent);
+  padding: 0.15rem 0.5rem;
+  border-radius: calc(var(--volu-radius) * 0.5);
+}
+.cl-date {
+  font-size: 0.84rem;
+  color: var(--volu-text-muted);
+}
+.cl-entry h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+.cl-entry h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.cl-entry h2 a:hover { color: var(--volu-accent); }
+.cl-entry p {
+  margin: 0;
+  color: var(--volu-text-muted);
+  font-size: 0.95rem;
+}
+.cl-footer {
+  border-top: 1px solid var(--volu-border);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  color: var(--volu-text-muted);
+  font-size: 0.85rem;
+}

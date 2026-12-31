@@ -1,0 +1,68 @@
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .ld-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .ld-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ld-about-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .ld-about-media {
+    width: 164px;
+    height: 164px;
+  }
+  .ld-about-monogram {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .ld-header-inner {
+    padding: 0.75rem 1.15rem;
+    gap: 0.75rem;
+  }
+  .ld-nav {
+    display: none;
+  }
+  .ld-mobile-menu {
+    display: block;
+  }
+  .ld-header-cta {
+    display: none;
+  }
+  .ld-hero {
+    padding: 3.25rem 0 3rem;
+  }
+  .ld-section {
+    padding: 3.25rem 0;
+  }
+  .ld-card-grid,
+  .ld-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .ld-newsletter-row {
+    flex-direction: column;
+  }
+  .ld-cta-card,
+  .ld-contact-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-btn,
+  .ld-post-card,
+  .ld-header-cta,
+  .ld-icon-btn,
+  .ld-feature-card {
+    transition: none;
+  }
+  .ld-btn:hover,
+  .ld-post-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "voludoc-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VoluDoc monorepo by VoluLabs — publishes @volulabs/voludoc, voludoc, and @volulabs/voludoc-studio.",
+  "author": "VoluLabs <nvkhieu89@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "bin": {
+    "voludoc": "./bin/voludoc.js",
+    "volu": "./bin/voludoc.js"
+  },
+  "keywords": [
+    "volulabs",
+    "voludoc",
+    "markdown",
+    "ssg",
+    "static-site-generator",
+    "docs",
+    "documentation",
+    "compiler",
+    "link-checker",
+    "search-index",
+    "mermaid",
+    "publishing"
+  ],
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "node scripts/compile-themes.mjs && vite build && esbuild src/cli/index.ts --bundle --platform=node --format=esm --packages=external --outfile=bin/voludoc.js",
+    "build:themes": "node scripts/compile-themes.mjs",
+    "build:cli": "esbuild src/cli/index.ts --bundle --platform=node --format=esm --packages=external --outfile=bin/voludoc.js",
+    "build:packages": "node scripts/build-packages.mjs",
+    "version:sync": "node scripts/sync-versions.mjs",
+    "preview": "vite preview",
+    "clean": "rm -rf dist bin/voludoc.js packages/voludoc-core/dist packages/voludoc-core/bin packages/voludoc-studio/dist packages/voludoc-themes/dist",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:core": "vitest run tests/core",
+    "test:studio": "vitest run tests/studio",
+    "compiler": "node bin/voludoc.js"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/file-saver": "^2.0.7",
+    "@vitejs/plugin-react": "^5.0.4",
+    "commander": "^15.0.0",
+    "file-saver": "^2.0.5",
+    "gray-matter": "^4.0.3",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.546.0",
+    "mermaid": "^11.17.2",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,9 @@
+/* Custom styling enhancements built on top of VoluDoc --volu-* design tokens */
+.prose h1 {
+  letter-spacing: -0.03em;
+}
+
+.profile-avatar {
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
+  border: 3px solid var(--volu-accent, var(--accent, #6366f1));
+}

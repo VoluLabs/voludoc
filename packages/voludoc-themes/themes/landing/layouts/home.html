@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="ld-body">
+  <Header />
+  <main>
+    {{#if hasSections}}
+      {{{homepageSections}}}
+      {{#if content}}
+      <section class="ld-body-markdown">
+        <div class="ld-container--narrow prose">{{{content}}}</div>
+      </section>
+      {{/if}}
+    {{else}}
+      <Hero />
+      <FeatureGrid />
+      <StepsSection />
+      {{#if content}}
+      <section class="ld-body-markdown">
+        <div class="ld-container--narrow prose">{{{content}}}</div>
+      </section>
+      {{/if}}
+      <CtaBand />
+      <AboutSection />
+      <BlogPreview />
+    {{/if}}
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

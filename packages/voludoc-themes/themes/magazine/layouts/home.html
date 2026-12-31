@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="mag-body">
+  <Header />
+  <main class="mag-container">
+    {{#if featuredPost}}
+    <Hero kicker="Featured Story" title="{{featuredPost.title}}" subtitle="{{featuredPost.description}}">
+      <a class="mag-hero-link" href="{{featuredPost.href}}">Read story &rarr;</a>
+    </Hero>
+    {{else}}
+    <Hero kicker="{{themeConfig.kicker}}" title="{{title}}" subtitle="{{description}}" />
+    {{/if}}
+
+    {{#if content}}
+    <section class="mag-intro prose">{{{content}}}</section>
+    {{/if}}
+
+    {{#if posts}}
+    <section class="mag-grid" aria-label="Latest Stories">
+      {{#each posts}}
+      <ArticleCard title="{{title}}" description="{{description}}" href="{{href}}" date="{{date}}" author="{{author}}" readingTime="{{readingTime}}" />
+      {{/each}}
+    </section>
+    {{/if}}
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

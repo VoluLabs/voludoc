@@ -1,0 +1,46 @@
+{
+  "name": "voludoc",
+  "version": "0.1.0",
+  "description": "VoluDoc CLI and static site engine by VoluLabs — turn Markdown folders into beautiful websites.",
+  "author": "VoluLabs <nvkhieu89@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "bin": {
+    "voludoc": "./bin/voludoc.js",
+    "volu": "./bin/voludoc.js"
+  },
+  "files": [
+    "bin",
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "volulabs",
+    "voludoc",
+    "markdown",
+    "ssg",
+    "static-site-generator",
+    "docs",
+    "documentation",
+    "multilingual"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@volulabs/voludoc": "0.1.0"
+  }
+}

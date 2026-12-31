@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="cl-body">
+  <ReleaseHeader />
+  <main class="cl-main">
+    <section class="cl-hero">
+      <h1>{{title}}</h1>
+      {{#if description}}<p>{{description}}</p>{{/if}}
+    </section>
+    {{#if content}}
+    <div class="prose" style="margin-bottom: 2.5rem;">{{{content}}}</div>
+    {{/if}}
+    {{#if posts}}
+    <section class="cl-timeline" aria-label="Release Timeline">
+      {{#each posts}}
+      <ReleaseEntry version="{{badge}}" date="{{date}}" title="{{title}}" description="{{description}}" href="{{href}}" />
+      {{/each}}
+    </section>
+    {{/if}}
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

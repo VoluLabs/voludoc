@@ -1,0 +1,56 @@
+{
+  "name": "@volulabs/voludoc-themes",
+  "version": "0.1.0",
+  "description": "Official & community multi-component theme pack for VoluDoc by VoluLabs.",
+  "author": "VoluLabs <nvkhieu89@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./magazine": {
+      "types": "./dist/themes/magazine.d.ts",
+      "import": "./dist/themes/magazine.js"
+    },
+    "./changelog": {
+      "types": "./dist/themes/changelog.d.ts",
+      "import": "./dist/themes/changelog.js"
+    },
+    "./landing": {
+      "types": "./dist/themes/landing.d.ts",
+      "import": "./dist/themes/landing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "themes",
+    "README.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "volulabs",
+    "voludoc",
+    "voludoc-theme",
+    "themes",
+    "markdown",
+    "ssg",
+    "blog",
+    "changelog",
+    "magazine",
+    "landing"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@volulabs/voludoc": ">=0.1.0"
+  }
+}

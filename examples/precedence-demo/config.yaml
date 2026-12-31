@@ -1,0 +1,11 @@
+title: Architectural Showcase
+theme: docs
+
+navigation:
+  - title: Curated Highlights
+    children:
+      - source: articles/compiler.md
+        title: Presentation Label (Config Wins in Nav!)
+        description: Custom Nav Description
+  - source: articles
+    title: All Articles

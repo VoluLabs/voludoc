@@ -1,0 +1,50 @@
+{
+  "name": "@volulabs/voludoc",
+  "version": "0.1.0",
+  "description": "VoluDoc core static site engine and CLI — turn Markdown folders into fast, multilingual websites.",
+  "author": "VoluLabs <nvkhieu89@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./bin/voludoc.js": "./bin/voludoc.js"
+  },
+  "bin": {
+    "voludoc": "./bin/voludoc.js",
+    "volu": "./bin/voludoc.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "volulabs",
+    "voludoc",
+    "markdown",
+    "ssg",
+    "static-site-generator",
+    "docs",
+    "documentation",
+    "multilingual",
+    "i18n",
+    "mermaid"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  }
+}

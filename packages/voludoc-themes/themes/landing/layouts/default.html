@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  {{{head}}}
+  <style>{{{styles}}}</style>
+</head>
+<body class="ld-body">
+  <Header />
+  <main class="ld-page-shell">
+    <article class="ld-container--narrow">
+      <header class="ld-page-header">
+        <h1>{{title}}</h1>
+        {{#if description}}<p class="ld-page-lead">{{description}}</p>{{/if}}
+      </header>
+      {{#if frontmatter.newsletterForm}}
+      <NewsletterForm
+        align="left"
+        action="{{frontmatter.newsletterForm.action}}"
+        method="{{frontmatter.newsletterForm.method}}"
+        mode="{{frontmatter.newsletterForm.mode}}"
+        provider="{{frontmatter.newsletterForm.provider}}"
+        accessKey="{{frontmatter.newsletterForm.accessKey}}"
+        formName="{{frontmatter.newsletterForm.formName}}"
+        email="{{frontmatter.newsletterForm.email}}"
+        emailName="{{frontmatter.newsletterForm.emailName}}"
+        emailPlaceholder="{{frontmatter.newsletterForm.emailPlaceholder}}"
+        buttonLabel="{{frontmatter.newsletterForm.buttonLabel}}"
+        successMessage="{{frontmatter.newsletterForm.successMessage}}"
+        errorMessage="{{frontmatter.newsletterForm.errorMessage}}"
+        note="{{frontmatter.newsletterForm.note}}"
+      />
+      {{/if}}
+      <ContactForm />
+      <div class="prose">{{{content}}}</div>
+      {{{pagination}}}
+    </article>
+  </main>
+  <Footer />
+  {{{searchModal}}}
+  <script>{{{scripts}}}</script>
+</body>
+</html>

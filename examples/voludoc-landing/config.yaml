@@ -1,0 +1,35 @@
+title: VoluDoc
+description: Just write. Turn any folder of plain Markdown into a fast, searchable, multilingual static website.
+theme: "@volulabs/voludoc-themes/landing"
+siteUrl: https://voludoc.volulabs.dev
+defaultLocale: en
+
+locales:
+  - code: en
+    label: English
+    title: VoluDoc
+  - code: vi
+    label: Tiếng Việt
+    path: vi
+    title: VoluDoc
+
+navigation:
+  - source: blog.md
+    title: Blog
+  - source: newsletter.md
+    title: Newsletter
+  - source: contact.md
+    title: Contact
+
+themeConfig:
+  cta:
+    label: Contact us
+    href: contact.html
+  footerNote: Open-source static publishing by VoluLabs (MIT)
+  footerLinks:
+    - label: Blog
+      href: blog.html
+    - label: Newsletter
+      href: newsletter.html
+    - label: Contact
+      href: contact.html
