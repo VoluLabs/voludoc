@@ -47,6 +47,31 @@ function normalizeLoadedTheme(mod: unknown, preferredName?: string): SiteTheme |
   return null;
 }
 
+function isExplicitLocalPath(spec: string): boolean {
+  return (
+    spec.startsWith('./') ||
+    spec.startsWith('../') ||
+    spec.startsWith('.\\') ||
+    spec.startsWith('..\\') ||
+    spec === '.' ||
+    spec === '..' ||
+    path.isAbsolute(spec) ||
+    spec.includes('/') ||
+    spec.includes('\\')
+  );
+}
+
+function isThemeFolder(dir: string): boolean {
+  return (
+    fs.existsSync(path.join(dir, 'theme.yaml')) ||
+    fs.existsSync(path.join(dir, 'theme.yml')) ||
+    fs.existsSync(path.join(dir, 'theme.json')) ||
+    fs.existsSync(path.join(dir, 'layout.html')) ||
+    fs.existsSync(path.join(dir, 'template.html')) ||
+    fs.existsSync(path.join(dir, 'layouts'))
+  );
+}
+
 /**
  * Resolves a theme specifier to an on-disk theme directory path if it points to a local folder.
  */
@@ -55,6 +80,8 @@ export function resolveLocalThemeDir(themeSpec?: string, contentDir?: string): s
   const spec = themeSpec.trim();
   if (spec.startsWith('@')) return undefined;
 
+  const explicitPath = isExplicitLocalPath(spec);
+
   const candidateDirs = [
     ...(contentDir ? [path.resolve(contentDir, spec)] : []),
     path.resolve(process.cwd(), spec),
@@ -62,7 +89,10 @@ export function resolveLocalThemeDir(themeSpec?: string, contentDir?: string): s
 
   for (const dir of candidateDirs) {
     if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
-      return dir;
+      // Bare theme IDs (e.g. "docs") must not match an ordinary content folder like ./docs/
+      if (explicitPath || isThemeFolder(dir)) {
+        return dir;
+      }
     }
   }
 
@@ -71,9 +101,10 @@ export function resolveLocalThemeDir(themeSpec?: string, contentDir?: string): s
 
 /**
  * Resolves a theme specifier from:
- * 1. Local directory path (relative to contentDir or cwd) — reloaded fresh when `options.reload` is true
- * 2. Built-in theme registry
- * 3. Installed npm package (e.g. `voludoc-theme-foo` or `@volulabs/voludoc-themes/magazine`)
+ * 1. Explicit local directory path (e.g. `./my-theme`) — reloaded fresh when `options.reload` is true
+ * 2. Built-in theme registry (e.g. `docs`, `developer`, `portfolio`)
+ * 3. Local theme folder matching bare name (only if it contains `theme.yaml` / `layouts/`)
+ * 4. Installed npm package (e.g. `voludoc-theme-foo` or `@volulabs/voludoc-themes/magazine`)
  */
 export async function resolveThemeAsync(
   themeSpec?: string,
@@ -83,18 +114,30 @@ export async function resolveThemeAsync(
   if (!themeSpec || !themeSpec.trim()) return undefined;
   const spec = themeSpec.trim();
 
-  // 1. Local filesystem theme folder (checked before registry cache when reloading during `voludoc serve`)
+  const explicitPath = isExplicitLocalPath(spec);
+
+  // 1. Explicit local filesystem theme folder (checked before registry cache so `voludoc serve` live-reloads it)
+  if (explicitPath) {
+    const localDir = resolveLocalThemeDir(spec, contentDir);
+    if (localDir) {
+      const loaded = loadThemeFromFolder(localDir);
+      themeRegistry.register(loaded);
+      return loaded;
+    }
+  }
+
+  // 2. Built-in registry match (always wins for bare IDs like "docs", even if a ./docs folder exists!)
+  if (!options.reload || !explicitPath) {
+    const builtIn = themeRegistry.get(spec);
+    if (builtIn) return builtIn;
+  }
+
+  // 3. Bare folder name fallback (only when it actually contains theme files)
   const localDir = resolveLocalThemeDir(spec, contentDir);
   if (localDir) {
     const loaded = loadThemeFromFolder(localDir);
     themeRegistry.register(loaded);
     return loaded;
-  }
-
-  // 2. Built-in registry match
-  if (!options.reload || !localDir) {
-    const builtIn = themeRegistry.get(spec);
-    if (builtIn) return builtIn;
   }
 
   // 3. External npm package or file module import

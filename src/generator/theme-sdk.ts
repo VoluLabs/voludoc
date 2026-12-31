@@ -12,6 +12,7 @@
 import type { ResolvedContent } from '../core/types.js';
 import type { SiteTheme, ThemeMeta, ThemeRenderContext } from './types.js';
 import { themeRegistry } from './theme-registry.js';
+import { docsTheme } from './themes/docs.js';
 import { renderMarkdownToHtml } from './markdown-to-html.js';
 import { renderTemplate, type TemplateScope } from './template-engine.js';
 import { compileThemeTokensCss, type VoluTokenSet } from './design-tokens.js';
@@ -482,7 +483,8 @@ export function defineTheme(def: ComposableThemeDefinition): SiteTheme {
       }
 
       // Fallback to parent theme if this theme only overrides styles/scripts/variables
-      const fallback = baseTheme || themeRegistry.get('docs')!;
+      const candidateFallback = baseTheme || themeRegistry.get('docs');
+      const fallback = candidateFallback && candidateFallback !== theme ? candidateFallback : docsTheme;
       return fallback.renderPage({
         ...context,
         customStyles: [context.customStyles, variablesCss, def.styles].filter(Boolean).join('\n\n'),

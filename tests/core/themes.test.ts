@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { themeRegistry } from '../../src/generator/theme-registry.js';
 import { defineTheme } from '../../src/generator/theme-sdk.js';
 import { loadThemeFromFolder } from '../../src/generator/themes/folder-loader.js';
+import { resolveThemeAsync } from '../../src/generator/theme-loader.js';
 import { generateStaticSite } from '../../src/generator/site-generator.js';
 import { compileContent } from '../../src/core/compiler.js';
 import {
@@ -328,6 +329,21 @@ console.log("Loaded custom company theme script");
     expect(resolved.meta.name).toBe('Direct Path Theme');
 
     fs.rmSync(tempDir, { recursive: true, force: true });
+  });
+
+  it('resolves built-in theme ID "docs" even when a local ./docs content folder exists', async () => {
+    const tempContentRoot = path.resolve('/tmp/voludoc-theme-collision-test');
+    const nestedDocsDir = path.join(tempContentRoot, 'docs');
+    fs.rmSync(tempContentRoot, { recursive: true, force: true });
+    fs.mkdirSync(nestedDocsDir, { recursive: true });
+    fs.writeFileSync(path.join(nestedDocsDir, 'index.md'), '# Regular Docs Folder\n');
+
+    const resolved = await resolveThemeAsync('docs', tempContentRoot);
+    expect(resolved).toBeDefined();
+    expect(resolved?.meta.id).toBe('docs');
+    expect(resolved?.meta.name).toBe('Documentation & Knowledge Base');
+
+    fs.rmSync(tempContentRoot, { recursive: true, force: true });
   });
 });
 
