@@ -9,7 +9,7 @@ export interface GitHubPagesWorkflowOptions {
  */
 export function generateGitHubPagesWorkflow(options: GitHubPagesWorkflowOptions = {}): string {
   const branch = options.branch || 'main';
-  const nodeVersion = options.nodeVersion || '20';
+  const nodeVersion = options.nodeVersion || '22';
 
   return `name: Deploy Content to GitHub Pages
 
@@ -38,10 +38,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '${nodeVersion}'
 

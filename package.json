@@ -10,8 +10,8 @@
     "packages/*"
   ],
   "bin": {
-    "voludoc": "./bin/voludoc.js",
-    "volu": "./bin/voludoc.js"
+    "voludoc": "bin/voludoc.js",
+    "volu": "bin/voludoc.js"
   },
   "keywords": [
     "volulabs",

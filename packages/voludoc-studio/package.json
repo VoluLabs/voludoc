@@ -9,7 +9,7 @@
     "access": "public"
   },
   "bin": {
-    "voludoc-studio": "./bin/voludoc-studio.js"
+    "voludoc-studio": "bin/voludoc-studio.js"
   },
   "files": [
     "bin",

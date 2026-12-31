@@ -32,7 +32,7 @@ export function generateDeployPreset(
   const contentDir = options.contentDir || './content';
   const outputDir = options.outputDir || './public';
   const branch = options.branch || 'main';
-  const nodeVersion = options.nodeVersion || '20';
+  const nodeVersion = options.nodeVersion || '22';
   const cleanUrlsFlag = options.cleanUrls ? ' --clean-urls' : '';
   const baseUrlFlag = options.baseUrl && options.baseUrl !== '/' ? ` --base-url ${options.baseUrl}` : '';
   const buildCmd = `npx voludoc export ${contentDir} --output ${outputDir}${cleanUrlsFlag}${baseUrlFlag}`;
@@ -63,10 +63,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '${nodeVersion}'
 
@@ -104,11 +104,11 @@ jobs:
   if (provider === 'netlify') {
     const redirectBlocks = options.redirects
       ? Object.entries(options.redirects)
-          .map(
-            ([from, to]) =>
-              `\n[[redirects]]\n  from = "${from.startsWith('/') ? from : `/${from}`}"\n  to = "${to}"\n  status = 301`
-          )
-          .join('\n')
+        .map(
+          ([from, to]) =>
+            `\n[[redirects]]\n  from = "${from.startsWith('/') ? from : `/${from}`}"\n  to = "${to}"\n  status = 301`
+        )
+        .join('\n')
       : '';
 
     const netlifyToml = `[build]
@@ -141,10 +141,10 @@ ${redirectBlocks}
   if (provider === 'vercel') {
     const vercelRedirects = options.redirects
       ? Object.entries(options.redirects).map(([from, to]) => ({
-          source: from.startsWith('/') ? from : `/${from}`,
-          destination: to,
-          permanent: true,
-        }))
+        source: from.startsWith('/') ? from : `/${from}`,
+        destination: to,
+        permanent: true,
+      }))
       : undefined;
 
     const vercelConfig: Record<string, unknown> = {
