@@ -4,6 +4,11 @@
   "description": "Optional browser-based visual editor and live theme studio for VoluDoc by VoluLabs.",
   "author": "VoluLabs <nvkhieu89@gmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VoluLabs/voludoc.git",
+    "directory": "packages/voludoc-studio"
+  },
   "type": "module",
   "publishConfig": {
     "access": "public"

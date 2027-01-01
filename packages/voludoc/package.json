@@ -4,6 +4,11 @@
   "description": "VoluDoc CLI and static site engine by VoluLabs — turn Markdown folders into beautiful websites.",
   "author": "VoluLabs <nvkhieu89@gmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VoluLabs/voludoc.git",
+    "directory": "packages/voludoc"
+  },
   "type": "module",
   "publishConfig": {
     "access": "public"

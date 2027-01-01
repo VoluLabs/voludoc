@@ -5,6 +5,10 @@
   "description": "VoluDoc monorepo by VoluLabs — publishes @volulabs/voludoc, voludoc, and @volulabs/voludoc-studio.",
   "author": "VoluLabs <nvkhieu89@gmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VoluLabs/voludoc.git"
+  },
   "type": "module",
   "workspaces": [
     "packages/*"

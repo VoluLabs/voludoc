@@ -4,6 +4,11 @@
   "description": "VoluDoc core static site engine and CLI — turn Markdown folders into fast, multilingual websites.",
   "author": "VoluLabs <nvkhieu89@gmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VoluLabs/voludoc.git",
+    "directory": "packages/voludoc-core"
+  },
   "type": "module",
   "publishConfig": {
     "access": "public"
