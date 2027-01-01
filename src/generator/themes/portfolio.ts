@@ -1,5 +1,5 @@
 import type { SiteTheme, ThemeRenderContext } from '../types.js';
-import { renderMarkdownToHtml } from '../markdown-to-html.js';
+import { renderMarkdownToHtml, renderPageBody } from '../markdown-to-html.js';
 import type { NavigationItem, ResolvedPost, ResolvedCollection, SearchRecord } from '../../core/types.js';
 import {
   getBaseResetStyles,
@@ -586,12 +586,19 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 
   renderPage(context: ThemeRenderContext): string {
     const { currentPage, siteTitle, baseUrl, navigation, manifest, allPages } = context;
-    const bodyHtml = renderMarkdownToHtml(currentPage.content);
     const isHome = currentPage.slug === '' || currentPage.slug === 'index' || currentPage.relativePath === 'index.md' || (currentPage.unlocalizedSlug === '' && (!currentPage.frontmatter || !(currentPage.frontmatter as Record<string, unknown>).layout));
 
     // Frontmatter profile values if layout === 'profile' or on home page
     const fm = (currentPage.frontmatter || {}) as Record<string, unknown>;
     const isProfile = isHome || fm.layout === 'profile' || !!fm.avatar || !!fm.bio;
+
+    const renderedBody = !isProfile
+      ? renderPageBody(currentPage.content, currentPage.title)
+      : { headingHtml: escapeHtml(currentPage.title), headingId: undefined, bodyHtml: renderMarkdownToHtml(currentPage.content) };
+    const bodyHtml = renderedBody.bodyHtml;
+    const pageHeadingTag = renderedBody.headingHtml
+      ? `<h1${renderedBody.headingId ? ` id="${escapeHtml(renderedBody.headingId)}"` : ''}>${renderedBody.headingHtml}</h1>`
+      : '';
 
     const resolveHref = (navItem: NavigationItem): string => {
       if (navItem.href) {
@@ -919,7 +926,7 @@ ${renderHead(context)}
 
     <main class="site-container content-wrapper">
       <article class="prose">
-        ${currentPage.title ? `<h1>${escapeHtml(currentPage.title)}</h1>` : ''}
+        ${pageHeadingTag}
         ${
           currentPage.kind === 'post' && (currentPage as ResolvedPost).publishedAt
             ? `
@@ -949,7 +956,7 @@ ${renderHead(context)}
   <main class="site-container content-wrapper">
     ${heroHtml}
     <article class="prose">
-      ${!isProfile && currentPage.title ? `<h1>${escapeHtml(currentPage.title)}</h1>` : ''}
+      ${!isProfile ? pageHeadingTag : ''}
       ${
         currentPage.kind === 'post' && (currentPage as ResolvedPost).publishedAt
           ? `

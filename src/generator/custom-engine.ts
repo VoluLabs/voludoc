@@ -16,7 +16,7 @@ import {
   renderTemplate,
   type TemplateScope,
 } from './template-engine.js';
-import { buildTemplateScope, defineTheme } from './theme-sdk.js';
+import { buildTemplateScope, defineTheme, layoutPromotesLeadingH1 } from './theme-sdk.js';
 
 /**
  * Extracts string content from an AssetManifestItem (handling string or Uint8Array)
@@ -240,7 +240,10 @@ export function renderCustomLayout(
   compiledCss: string,
   compiledJs: string
 ): string {
-  const scope = buildTemplateScope(context, theme, compiledCss, compiledJs);
+  const hasPosts = context.allPages.some((p) => !p.hidden && p.slug !== '404' && p.kind === 'post');
+  const scope = buildTemplateScope(context, theme, compiledCss, compiledJs, {
+    promoteLeadingH1: layoutPromotesLeadingH1(templateHtml, context, hasPosts),
+  });
   return renderTemplate(templateHtml, scope, {
     components: context.components || {},
   });

@@ -1,5 +1,5 @@
 import type { SiteTheme, ThemeRenderContext } from '../types.js';
-import { renderMarkdownToHtml } from '../markdown-to-html.js';
+import { renderPageBody } from '../markdown-to-html.js';
 import type { NavigationItem, HeadingNode, SearchRecord } from '../../core/types.js';
 import {
   getBaseResetStyles,
@@ -249,7 +249,7 @@ details.nav-section:not([open]) > summary .section-toggle {
 
   renderPage(context: ThemeRenderContext): string {
     const { currentPage, siteTitle, baseUrl, navigation } = context;
-    const bodyHtml = renderMarkdownToHtml(currentPage.content);
+    const { bodyHtml, headingHtml, headingId } = renderPageBody(currentPage.content, currentPage.title);
 
     const resolveHref = (item: NavigationItem): string => {
       if (item.href) {
@@ -379,7 +379,7 @@ ${renderHead(context)}
     <main class="docs-main">
       ${renderBreadcrumbs(context)}
       <article class="prose">
-        <h1>${escapeHtml(currentPage.title)}</h1>
+        <h1${headingId ? ` id="${escapeHtml(headingId)}"` : ''}>${headingHtml}</h1>
         ${bodyHtml}
       </article>
       ${renderPagination(context)}

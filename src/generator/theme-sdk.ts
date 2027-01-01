@@ -13,7 +13,7 @@ import type { ResolvedContent } from '../core/types.js';
 import type { SiteTheme, ThemeMeta, ThemeRenderContext } from './types.js';
 import { themeRegistry } from './theme-registry.js';
 import { docsTheme } from './themes/docs.js';
-import { renderMarkdownToHtml } from './markdown-to-html.js';
+import { renderMarkdownToHtml, renderPageBody } from './markdown-to-html.js';
 import { renderTemplate, type TemplateScope } from './template-engine.js';
 import { compileThemeTokensCss, type VoluTokenSet } from './design-tokens.js';
 import {
@@ -105,6 +105,38 @@ function getPageHref(page: ResolvedContent, context: ThemeRenderContext): string
   return cleanBase ? `${cleanBase}/${filename}` : `/${filename}`;
 }
 
+export function layoutPromotesLeadingH1(
+  templateHtml: string,
+  context: ThemeRenderContext,
+  hasPosts = false
+): boolean {
+  const fm = (context.currentPage.frontmatter || {}) as Record<string, unknown>;
+  const hasSections = Array.isArray(fm.sections) && fm.sections.length > 0;
+  const isHome =
+    context.currentPage.unlocalizedSlug === '' ||
+    context.currentPage.slug === '' ||
+    context.currentPage.slug === 'index' ||
+    context.currentPage.relativePath === 'index.md';
+
+  if (isHome && hasSections && /\{\{\{?\s*homepageSections\s*\}?\}\}/.test(templateHtml)) {
+    return false;
+  }
+
+  const withoutLoops = templateHtml.replace(/\{\{#each\b[\s\S]*?\{\{\/each\}\}/g, '');
+  if (/\{\{#if\s+featuredPost\}\}/.test(withoutLoops) && hasPosts) {
+    return false;
+  }
+  if (/\{\{\{?\s*(?:title|page\.title)\s*\}?\}\}/.test(withoutLoops)) {
+    return true;
+  }
+
+  const heroFm = fm.hero as Record<string, unknown> | undefined;
+  if (/<Hero\b/.test(withoutLoops) && !heroFm?.headline) {
+    return true;
+  }
+  return false;
+}
+
 /**
  * Builds the complete template variable scope exposed to layouts and Astro-style components.
  */
@@ -113,7 +145,7 @@ export function buildTemplateScope(
   theme: SiteTheme,
   compiledCss: string,
   compiledJs: string,
-  options: { collapsibleNav?: boolean } = {}
+  options: { collapsibleNav?: boolean; promoteLeadingH1?: boolean } = {}
 ): TemplateScope {
   const head = renderHead(context);
   const searchModal = renderSearchModal(context.dict);
@@ -134,7 +166,11 @@ export function buildTemplateScope(
   const page = context.currentPage;
   const frontmatter = page.frontmatter || {};
   const layoutName = String(frontmatter.layout || (page as { layout?: string }).layout || 'default');
-  const bodyHtml = renderMarkdownToHtml(page.content);
+  const renderedPage = options.promoteLeadingH1
+    ? renderPageBody(page.content, page.title || context.siteTitle)
+    : null;
+  const bodyHtml = renderedPage ? renderedPage.bodyHtml : renderMarkdownToHtml(page.content);
+  const displayTitle = renderedPage ? renderedPage.headingText : (page.title || context.siteTitle);
   const isHome =
     page.unlocalizedSlug === '' ||
     page.slug === '' ||
@@ -311,7 +347,8 @@ export function buildTemplateScope(
     langPicker: languagePicker,
 
     // Flat page/site metadata (backwards compatible with existing layouts)
-    title: page.title || context.siteTitle,
+    title: displayTitle,
+    metaTitle: page.title || context.siteTitle,
     description: page.description || context.manifest.description || '',
     siteTitle: context.siteTitle,
     site_title: context.siteTitle,
@@ -347,7 +384,8 @@ export function buildTemplateScope(
     page: {
       id: page.id,
       kind: page.kind,
-      title: page.title || context.siteTitle,
+      title: displayTitle,
+      metaTitle: page.title || context.siteTitle,
       description: page.description || '',
       slug: page.slug,
       unlocalizedSlug: page.unlocalizedSlug ?? page.slug,
@@ -476,8 +514,10 @@ export function defineTheme(def: ComposableThemeDefinition): SiteTheme {
       if (chosenLayout) {
         const compiledCss = this.renderStyles();
         const compiledJs = this.renderScripts();
+        const hasPosts = context.allPages.some((p) => !p.hidden && p.slug !== '404' && p.kind === 'post');
         const scope = buildTemplateScope(context, this, compiledCss, compiledJs, {
           collapsibleNav: def.options?.collapsibleNav,
+          promoteLeadingH1: layoutPromotesLeadingH1(chosenLayout, context, hasPosts),
         });
         return renderTemplate(chosenLayout, scope, { components: mergedComponents });
       }

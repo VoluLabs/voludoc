@@ -1,5 +1,5 @@
 import type { SiteTheme, ThemeRenderContext } from '../types.js';
-import { renderMarkdownToHtml } from '../markdown-to-html.js';
+import { renderPageBody } from '../markdown-to-html.js';
 import type { NavigationItem, HeadingNode } from '../../core/types.js';
 import { getMermaidScriptTag, getMermaidStyles } from '../mermaid-helper.js';
 import {
@@ -464,7 +464,7 @@ details.dev-nav-group:not([open]) > summary .dev-toggle-icon {
 
   renderPage(context: ThemeRenderContext): string {
     const { currentPage, siteTitle, baseUrl, navigation, manifest } = context;
-    const bodyHtml = renderMarkdownToHtml(currentPage.content);
+    const { bodyHtml, headingHtml, headingId } = renderPageBody(currentPage.content, currentPage.title);
     const fm = (currentPage.frontmatter || {}) as Record<string, unknown>;
 
     const resolveHref = (item: NavigationItem): string => {
@@ -613,7 +613,7 @@ details.dev-nav-group:not([open]) > summary .dev-toggle-icon {
     <!-- Center Content -->
     <main class="dev-content">
       ${renderBreadcrumbs(context)}
-      <h1 class="dev-page-title">${currentPage.title}</h1>
+      <h1 class="dev-page-title"${headingId ? ` id="${escapeHtml(headingId)}"` : ''}>${headingHtml}</h1>
       ${currentPage.description ? `<p class="dev-page-lead">${currentPage.description}</p>` : ''}
 
       <article class="dev-prose">

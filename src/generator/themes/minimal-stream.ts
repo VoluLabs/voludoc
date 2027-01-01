@@ -1,5 +1,5 @@
 import type { SiteTheme, ThemeRenderContext } from '../types.js';
-import { renderMarkdownToHtml } from '../markdown-to-html.js';
+import { renderPageBody } from '../markdown-to-html.js';
 import type { NavigationItem } from '../../core/types.js';
 import { getMermaidScriptTag, getMermaidStyles } from '../mermaid-helper.js';
 import {
@@ -334,7 +334,7 @@ details.ms-nav-group:not([open]) > summary .ms-toggle-arrow {
 
   renderPage(context: ThemeRenderContext): string {
     const { currentPage, baseUrl, navigation, manifest } = context;
-    const bodyHtml = renderMarkdownToHtml(currentPage.content);
+    const { bodyHtml, headingHtml, headingId } = renderPageBody(currentPage.content, currentPage.title);
 
     const resolveHref = (item: NavigationItem): string => {
       if (item.href) {
@@ -467,7 +467,7 @@ details.ms-nav-group:not([open]) > summary .ms-toggle-arrow {
     <!-- Main Content Reader -->
     <main class="ms-main">
       ${renderBreadcrumbs(context)}
-      <h1 class="ms-title">${currentPage.title}</h1>
+      <h1 class="ms-title"${headingId ? ` id="${escapeHtml(headingId)}"` : ''}>${headingHtml}</h1>
       ${currentPage.description ? `<p class="ms-desc">${currentPage.description}</p>` : ''}
 
       <article class="ms-prose">

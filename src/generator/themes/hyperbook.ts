@@ -1,5 +1,5 @@
 import type { SiteTheme, ThemeRenderContext } from '../types.js';
-import { renderMarkdownToHtml } from '../markdown-to-html.js';
+import { renderPageBody } from '../markdown-to-html.js';
 import type { NavigationItem, HeadingNode } from '../../core/types.js';
 import { getMermaidScriptTag, getMermaidStyles } from '../mermaid-helper.js';
 import {
@@ -556,7 +556,7 @@ details.kb-section:not([open]) > summary .kb-toggle-arrow {
 
   renderPage(context: ThemeRenderContext): string {
     const { currentPage, siteTitle, baseUrl, navigation, manifest } = context;
-    const bodyHtml = renderMarkdownToHtml(currentPage.content);
+    const { bodyHtml, headingHtml, headingId } = renderPageBody(currentPage.content, currentPage.title);
     const fm = (currentPage.frontmatter || {}) as Record<string, unknown>;
     const pageIcon = (fm.icon as string) || '';
 
@@ -701,9 +701,9 @@ details.kb-section:not([open]) > summary .kb-toggle-arrow {
       <div class="kb-body-container">
         <div class="kb-content-wrapper">
           ${renderBreadcrumbs(context)}
-          <h1 class="kb-doc-title">
+          <h1 class="kb-doc-title"${headingId ? ` id="${escapeHtml(headingId)}"` : ''}>
             ${pageIcon ? `<span>${pageIcon}</span>` : ''}
-            <span>${currentPage.title}</span>
+            <span>${headingHtml}</span>
           </h1>
 
           ${currentPage.description ? `<div class="kb-doc-desc">${currentPage.description}</div>` : ''}

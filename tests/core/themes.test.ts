@@ -6,6 +6,7 @@ import { defineTheme } from '../../src/generator/theme-sdk.js';
 import { loadThemeFromFolder } from '../../src/generator/themes/folder-loader.js';
 import { resolveThemeAsync } from '../../src/generator/theme-loader.js';
 import { generateStaticSite } from '../../src/generator/site-generator.js';
+import { renderPageBody } from '../../src/generator/markdown-to-html.js';
 import { compileContent } from '../../src/core/compiler.js';
 import {
   getBaseResetStyles,
@@ -609,3 +610,114 @@ npm install voludoc
     expect(html).not.toContain('>Vi<');
   });
 });
+
+describe('Leading H1 Promotion & Metadata Title Separation', () => {
+  it('promotes leading ATX, Setext, and inline-formatted H1s while falling back to frontmatter title when absent', () => {
+    const atx = renderPageBody('# Welcome to **VoluDoc** — Just Write\n\nBody paragraph.', 'SEO Meta Title');
+    expect(atx.hadLeadingH1).toBe(true);
+    expect(atx.headingText).toBe('Welcome to VoluDoc — Just Write');
+    expect(atx.headingHtml).toBe('Welcome to <strong>VoluDoc</strong> — Just Write');
+    expect(atx.headingId).toBeTruthy();
+    expect(atx.bodyHtml).not.toContain('<h1');
+    expect(atx.bodyHtml).toContain('<p>Body paragraph.</p>');
+
+    const setext = renderPageBody('Setext Heading\n==============\n\nNext paragraph.', 'Meta Title');
+    expect(setext.hadLeadingH1).toBe(true);
+    expect(setext.headingText).toBe('Setext Heading');
+    expect(setext.bodyHtml).not.toContain('<h1');
+    expect(setext.bodyHtml).toContain('<p>Next paragraph.</p>');
+
+    const fallback = renderPageBody('## Section Only\n\nNo leading H1 here.', 'Frontmatter <Fallback>');
+    expect(fallback.hadLeadingH1).toBe(false);
+    expect(fallback.headingText).toBe('Frontmatter <Fallback>');
+    expect(fallback.headingHtml).toBe('Frontmatter &lt;Fallback&gt;');
+    expect(fallback.bodyHtml).toContain('<h2');
+  });
+
+  it('renders exactly one H1 using Markdown heading while keeping frontmatter title for metadata across all 10 themes', async () => {
+    const virtualFiles = {
+      'content/config.yaml': `title: Title Deduplication Test
+navigation:
+  - source: index.md
+    title: Home
+  - source: guide.md
+    title: Guide Nav Label
+  - source: no-h1.md
+    title: Fallback Page
+`,
+      'content/index.md': `---
+title: Home SEO Title
+---
+# Welcome Home
+
+Intro paragraph.
+`,
+      'content/guide.md': `---
+title: SEO Guide Metadata Title
+---
+# Writer Visible Heading — Exact Text
+
+Guide body content starts right here.
+`,
+      'content/no-h1.md': `---
+title: Frontmatter Only Heading
+---
+## Subheading First
+
+This page intentionally omits a leading H1.
+`,
+    };
+
+    const compiled = await compileContent({
+      contentDir: 'content',
+      virtualFiles,
+    });
+
+    for (const externalTheme of Object.values(externalThemes)) {
+      themeRegistry.register(defineTheme(externalTheme));
+    }
+
+    const allThemeIds = [
+      'docs',
+      'hyperbook',
+      'developer',
+      'workspace',
+      'api-console',
+      'minimal-stream',
+      'portfolio',
+      'landing',
+      'magazine',
+      'changelog',
+    ];
+
+    for (const themeId of allThemeIds) {
+      const site = generateStaticSite(compiled.manifest, { theme: themeId });
+
+      // 1. Page with both frontmatter title and leading Markdown H1
+      const guideHtml = site.files.find((f) => f.path === 'guide.html')?.content as string;
+      expect(guideHtml, `theme ${themeId} should generate guide.html`).toBeTruthy();
+      expect(guideHtml, `theme ${themeId} should keep frontmatter title in <title>`).toContain(
+        '<title>SEO Guide Metadata Title'
+      );
+      expect(guideHtml, `theme ${themeId} should keep frontmatter title in og:title`).toContain(
+        'content="SEO Guide Metadata Title'
+      );
+
+      const guideH1s = guideHtml.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) || [];
+      expect(guideH1s.length, `theme ${themeId} guide.html should have exactly one <h1>`).toBe(1);
+      expect(guideH1s[0], `theme ${themeId} guide.html <h1> should use the Markdown H1 text`).toContain(
+        'Writer Visible Heading — Exact Text'
+      );
+
+      // 2. Page without leading Markdown H1 falls back to frontmatter title
+      const fallbackHtml = site.files.find((f) => f.path === 'no-h1.html')?.content as string;
+      expect(fallbackHtml, `theme ${themeId} should generate no-h1.html`).toBeTruthy();
+      const fallbackH1s = fallbackHtml.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) || [];
+      expect(fallbackH1s.length, `theme ${themeId} no-h1.html should have exactly one <h1>`).toBe(1);
+      expect(fallbackH1s[0], `theme ${themeId} no-h1.html <h1> should fall back to frontmatter title`).toContain(
+        'Frontmatter Only Heading'
+      );
+    }
+  });
+});
+

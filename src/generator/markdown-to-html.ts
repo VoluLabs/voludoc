@@ -721,6 +721,73 @@ export function renderMarkdownToHtml(markdown: string): string {
   return output.join('\n');
 }
 
+export interface PageBodyRenderResult {
+  /** Inner HTML of the page's visible header H1 (from leading Markdown H1, or escaped fallbackTitle) */
+  headingHtml: string;
+  /** Plain text of the visible header H1 (from leading Markdown H1, or fallbackTitle) */
+  headingText: string;
+  /** Optional anchor id extracted from the leading Markdown H1 */
+  headingId?: string;
+  /** Whether the Markdown body began with a leading H1 that was promoted into the header */
+  hadLeadingH1: boolean;
+  /** Rendered HTML body with any promoted leading H1 removed so it does not render twice */
+  bodyHtml: string;
+}
+
+function decodeBasicHtmlEntities(text: string): string {
+  return text
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&#(\d+);/g, (_m, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_m, hex) => String.fromCodePoint(parseInt(hex, 16)));
+}
+
+/**
+ * Renders Markdown into HTML while promoting a leading `<h1>` into the theme's page header.
+ *
+ * - Frontmatter `title:` stays canonical for metadata (`<title>`, OpenGraph, sidebar,
+ *   breadcrumbs, pagination, search index, RSS, `llms.txt`).
+ * - When the Markdown body begins with a top-level `# Heading` (ATX, Setext `===`, or raw `<h1>`),
+ *   that exact heading is promoted to the theme header `<h1>` and omitted from `bodyHtml`
+ *   so the page renders a single `<h1>` matching what the writer typed.
+ * - When the Markdown body has no leading `<h1>`, `fallbackTitle` is used as the header `<h1>`.
+ */
+export function renderPageBody(markdown: string, fallbackTitle: string): PageBodyRenderResult {
+  const fullHtml = renderMarkdownToHtml(markdown);
+  const leadingH1Match = fullHtml.match(/^\s*((?:<!--[\s\S]*?-->\s*)*)<h1(\s+[^>]*)?>([\s\S]*?)<\/h1>\s*/i);
+
+  if (leadingH1Match) {
+    const leadingComments = leadingH1Match[1] || '';
+    const attrs = leadingH1Match[2] || '';
+    const innerHtml = (leadingH1Match[3] || '').trim();
+    const idMatch = attrs.match(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
+    const headingId = idMatch ? (idMatch[1] || idMatch[2] || idMatch[3]) : undefined;
+    const strippedText = decodeBasicHtmlEntities(innerHtml.replace(/<[^>]+>/g, '')).trim();
+    const bodyHtml = `${leadingComments}${fullHtml.slice(leadingH1Match[0].length)}`.trim();
+
+    return {
+      headingHtml: innerHtml || escapeHtml(fallbackTitle),
+      headingText: strippedText || fallbackTitle,
+      headingId,
+      hadLeadingH1: true,
+      bodyHtml,
+    };
+  }
+
+  return {
+    headingHtml: escapeHtml(fallbackTitle),
+    headingText: fallbackTitle,
+    hadLeadingH1: false,
+    bodyHtml: fullHtml,
+  };
+}
+
 /**
  * Render inline markdown elements with complete raw HTML inline & entity preservation
  */

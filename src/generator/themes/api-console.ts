@@ -1,5 +1,5 @@
 import type { SiteTheme, ThemeRenderContext } from '../types.js';
-import { renderMarkdownToHtml } from '../markdown-to-html.js';
+import { renderPageBody } from '../markdown-to-html.js';
 import type { NavigationItem, HeadingNode } from '../../core/types.js';
 import { getMermaidScriptTag, getMermaidStyles } from '../mermaid-helper.js';
 import {
@@ -340,7 +340,7 @@ details.api-nav-group:not([open]) > summary .api-toggle-icon {
 
   renderPage(context: ThemeRenderContext): string {
     const { currentPage, siteTitle, baseUrl, navigation, manifest } = context;
-    const bodyHtml = renderMarkdownToHtml(currentPage.content);
+    const { bodyHtml, headingHtml, headingId } = renderPageBody(currentPage.content, currentPage.title);
     const fm = (currentPage.frontmatter || {}) as Record<string, unknown>;
 
     const resolveHref = (item: NavigationItem): string => {
@@ -479,7 +479,7 @@ details.api-nav-group:not([open]) > summary .api-toggle-icon {
       <!-- Middle Prose Specification -->
       <main class="api-prose-col">
         ${renderBreadcrumbs(context)}
-        <h1 class="api-title">${currentPage.title}</h1>
+        <h1 class="api-title"${headingId ? ` id="${escapeHtml(headingId)}"` : ''}>${headingHtml}</h1>
         ${currentPage.description ? `<p class="api-desc">${currentPage.description}</p>` : ''}
 
         <article class="api-prose">

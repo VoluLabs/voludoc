@@ -1,5 +1,5 @@
 import type { SiteTheme, ThemeRenderContext } from '../types.js';
-import { renderMarkdownToHtml } from '../markdown-to-html.js';
+import { renderPageBody } from '../markdown-to-html.js';
 import type { NavigationItem } from '../../core/types.js';
 import { getMermaidScriptTag, getMermaidStyles } from '../mermaid-helper.js';
 import {
@@ -372,7 +372,7 @@ details.ws-nav-group:not([open]) > summary .ws-toggle-arrow {
 
   renderPage(context: ThemeRenderContext): string {
     const { currentPage, siteTitle, baseUrl, navigation, manifest } = context;
-    const bodyHtml = renderMarkdownToHtml(currentPage.content);
+    const { bodyHtml, headingHtml, headingId } = renderPageBody(currentPage.content, currentPage.title);
     const fm = (currentPage.frontmatter || {}) as Record<string, unknown>;
     const docIcon = (fm.icon as string) || '';
 
@@ -509,7 +509,7 @@ details.ws-nav-group:not([open]) > summary .ws-toggle-arrow {
       <main class="ws-sheet">
         ${renderBreadcrumbs(context)}
         <div class="ws-page-icon">${docIcon}</div>
-        <h1 class="ws-title">${currentPage.title}</h1>
+        <h1 class="ws-title"${headingId ? ` id="${escapeHtml(headingId)}"` : ''}>${headingHtml}</h1>
 
         <div class="ws-properties-grid">
           <div class="ws-prop-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-2px;margin-right:0.35rem;" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>${escapeHtml(context.dict?.type || 'Type')}</div>
