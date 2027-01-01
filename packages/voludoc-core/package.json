@@ -9,6 +9,10 @@
     "url": "git+https://github.com/VoluLabs/voludoc.git",
     "directory": "packages/voludoc-core"
   },
+  "homepage": "https://volulabs.github.io/voludoc",
+  "bugs": {
+    "url": "https://github.com/VoluLabs/voludoc/issues"
+  },
   "type": "module",
   "publishConfig": {
     "access": "public"

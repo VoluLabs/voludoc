@@ -9,6 +9,10 @@
     "type": "git",
     "url": "git+https://github.com/VoluLabs/voludoc.git"
   },
+  "homepage": "https://volulabs.github.io/voludoc",
+  "bugs": {
+    "url": "https://github.com/VoluLabs/voludoc/issues"
+  },
   "type": "module",
   "workspaces": [
     "packages/*"
